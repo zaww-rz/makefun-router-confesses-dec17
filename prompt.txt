@@ -1,0 +1,8 @@
+Build a make.fun one-line entry: a Wi-Fi router finally confesses, in one
+deadpan sentence of at most 280 characters, why it dies at the worst moment
+every night. Specific and absurd beats generic; the grudge should belong to
+a router that survived the owner's movie nights. Diverge across several
+angle families, discard the most obvious punchlines, duel the finalists in
+both orders against a template line and a champion-style line, then package
+the winner as main.py writing /output/entry.txt (fallback output/), with
+pytest tests, README, MIT LICENSE, and a verify CI workflow.
