@@ -1,0 +1,30 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run entry and assert gate
+        run: |
+          python main.py
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("/output/entry.txt")
+          if not p.exists():
+              p = Path("output/entry.txt")
+          text = p.read_text(encoding="utf-8")
+          line = text.rstrip("\n")
+          assert "\n" not in line, "entry must be one line"
+          assert 1 <= len(line) <= 280, len(line)
+          assert line.strip(), "entry must not be blank"
+          print(line)
+          print(len(line), "characters")
+          PY
+      - name: Run tests
+        run: python -m pytest -q
